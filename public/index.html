@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Users</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <main class="page">
+    <header class="page-header">
+      <div>
+        <h1>Users</h1>
+        <p class="subtitle" id="summary" aria-live="polite">Loading…</p>
+      </div>
+      <button type="button" class="btn btn-primary" id="add-user">Add user</button>
+    </header>
+
+    <section class="toolbar" aria-label="Filters">
+      <label class="field grow">
+        <span class="field-label">Search</span>
+        <input type="search" id="search" placeholder="Name or email" autocomplete="off">
+      </label>
+      <label class="field">
+        <span class="field-label">Role</span>
+        <select id="filter-role">
+          <option value="">All roles</option>
+          <option value="admin">Admin</option>
+          <option value="editor">Editor</option>
+          <option value="viewer">Viewer</option>
+        </select>
+      </label>
+      <label class="field">
+        <span class="field-label">Status</span>
+        <select id="filter-status">
+          <option value="">All statuses</option>
+          <option value="active">Active</option>
+          <option value="inactive">Inactive</option>
+        </select>
+      </label>
+    </section>
+
+    <div class="alert" id="error" role="alert" hidden></div>
+
+    <div class="table-wrap">
+      <table class="users-table">
+        <thead>
+          <tr>
+            <th scope="col" aria-sort="ascending"><button type="button" class="sort" data-sort="name">Name</button></th>
+            <th scope="col"><button type="button" class="sort" data-sort="email">Email</button></th>
+            <th scope="col"><button type="button" class="sort" data-sort="role">Role</button></th>
+            <th scope="col"><button type="button" class="sort" data-sort="status">Status</button></th>
+            <th scope="col"><button type="button" class="sort" data-sort="createdAt">Created</button></th>
+            <th scope="col" class="actions-col"><span class="visually-hidden">Actions</span></th>
+          </tr>
+        </thead>
+        <tbody id="users-body"></tbody>
+      </table>
+      <p class="empty" id="empty" hidden>No users match these filters.</p>
+    </div>
+
+    <nav class="pager" aria-label="Pagination">
+      <label class="field inline">
+        <span class="field-label">Rows</span>
+        <select id="page-size">
+          <option value="5">5</option>
+          <option value="10" selected>10</option>
+          <option value="25">25</option>
+        </select>
+      </label>
+      <div class="pager-buttons">
+        <button type="button" class="btn" id="prev-page">Previous</button>
+        <span id="page-info">Page 1 of 1</span>
+        <button type="button" class="btn" id="next-page">Next</button>
+      </div>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <a class="social-link"
+       href="https://www.linkedin.com/in/prashant-shrivastava-84791775/"
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="Prashant Shrivastava on LinkedIn (opens in a new tab)">
+      <svg class="social-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+        <path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/>
+      </svg>
+    </a>
+  </footer>
+
+  <dialog id="user-dialog" aria-labelledby="dialog-title">
+    <form id="user-form" method="dialog" novalidate>
+      <h2 id="dialog-title">Add user</h2>
+      <div class="alert" id="form-error" role="alert" hidden></div>
+      <label class="field">
+        <span class="field-label">Name</span>
+        <input name="name" required maxlength="100">
+        <span class="field-error" data-error-for="name"></span>
+      </label>
+      <label class="field">
+        <span class="field-label">Email</span>
+        <input name="email" type="email" required>
+        <span class="field-error" data-error-for="email"></span>
+      </label>
+      <label class="field">
+        <span class="field-label">Role</span>
+        <select name="role" required>
+          <option value="viewer">Viewer</option>
+          <option value="editor">Editor</option>
+          <option value="admin">Admin</option>
+        </select>
+        <span class="field-error" data-error-for="role"></span>
+      </label>
+      <label class="field">
+        <span class="field-label">Status</span>
+        <select name="status">
+          <option value="active">Active</option>
+          <option value="inactive">Inactive</option>
+        </select>
+        <span class="field-error" data-error-for="status"></span>
+      </label>
+      <div class="dialog-actions">
+        <button type="button" class="btn" id="cancel-dialog">Cancel</button>
+        <button type="submit" class="btn btn-primary" id="save-user">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
