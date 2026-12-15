@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.angular/
+coverage/
+*.log
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+*.swp
+.DS_Store
+*.tsbuildinfo
