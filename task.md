@@ -22,6 +22,8 @@ Tracks the planned work, phase by phase. Tick items as they're done, and add a d
 - [x] Automatic code review: `code-reviewer` subagent plus a PostToolUse hook, see [0007](decision/0007-auto-code-review-hook.md)
 - [x] GitHub MCP server connected to Claude Code, see [0008](decision/0008-github-mcp-server.md)
 - [x] Published to the public GitHub repo `prashant0507/doc-claude`, with `.env`, local Claude settings and editor swap files gitignored
+- [x] `README.md` with setup, environment variables, API reference, architecture and contribution notes (issue #1)
+- [ ] Screenshot of the user list page in `README.md` (issue #1)
 
 ## Phase 2: database
 
